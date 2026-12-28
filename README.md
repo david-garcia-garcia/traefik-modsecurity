@@ -17,7 +17,6 @@
 >
 > **Before you switch**
 >
-> - ModSecurity support starts in the `v1.10.0` series, which is in beta at the time of writing. The stable `v1.9.7` does not include it. Check the [releases](https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin/releases).
 > - It is not a drop-in replacement: the settings have other names and defaults (for example, `modSecurityUrl` is now `modsecUrl`). See the [configuration reference](https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/configuration/).
 
 # 🛡️ Traefik ModSecurity Plugin
