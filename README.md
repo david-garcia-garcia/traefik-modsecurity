@@ -1,3 +1,24 @@
+> [!IMPORTANT]
+>
+> # 🚚 This project has moved
+>
+> **Traefik ModSecurity Plugin is now part of [crowdsec-bouncer-traefik-plugin](https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin).** Development continues there. Use that plugin for new setups, and plan to move existing ones.
+>
+> ### ➡️ [Go to the new project](https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin) · [ModSecurity guide](https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/modsecurity/) · [Full setup](https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/setup/)
+>
+> **What you gain by moving**
+>
+> - **One middleware instead of several.** OWASP CRS, CrowdSec decisions, CrowdSec AppSec, captcha and a rate limit shared through Redis run in one plugin, in a fixed order. A request that an earlier check blocks never reaches the CRS sidecar.
+> - **CrowdSec is optional.** The ModSecurity check also works on its own, without LAPI or AppSec.
+> - **Three CRS sidecars.** Apache (ModSecurity v2), nginx (ModSecurity v3) and Coraza, each with a runnable example and a [comparison under load](https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/waf-comparison/).
+> - **Finer control per router.** Routers can share one sidecar connection, and each one chooses what happens when the sidecar is down: let the request through, ban, or show a captcha.
+> - **More flexible exceptions.** Skip the sidecar by path, host, method, header or cookie, not only by method and path.
+> - **From detection to ban.** The guide covers feeding the sidecar log to CrowdSec, so an IP that keeps attacking is banned before it reaches the WAF.
+>
+> **Before you switch**
+>
+> - It is not a drop-in replacement: the settings have other names and defaults (for example, `modSecurityUrl` is now `modsecUrl`). See the [configuration reference](https://david-garcia-garcia.github.io/crowdsec-bouncer-traefik-plugin/configuration/).
+
 # 🛡️ Traefik ModSecurity Plugin
 
 [![Build Status](https://github.com/david-garcia-garcia/traefik-modsecurity/actions/workflows/build.yml/badge.svg)](https://github.com/david-garcia-garcia/traefik-modsecurity/actions/workflows/build.yml)
@@ -7,27 +28,6 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-brightgreen.svg)](LICENSE)
 
 A Traefik plugin that integrates with [OWASP ModSecurity Core Rule Set (CRS)](https://github.com/coreruleset/coreruleset) to provide Web Application Firewall (WAF) protection for your applications.
-
-> [!TIP]
-> 
-> **Traefik Security**
-> 
-> The basic middlewares you need to secure your Traefik ingress:
-> 
-> 🌍 **Geoblock**: [david-garcia-garcia/traefik-geoblock](https://github.com/david-garcia-garcia/traefik-geoblock) - Block or allow requests based on IP geolocation  
-> 🛡️ **CrowdSec**: [david-garcia-garcia/crowdsec-bouncer-traefik-plugin](https://github.com/david-garcia-garcia/crowdsec-bouncer-traefik-plugin) - Real-time threat intelligence and automated blocking  
-> 🔒 **ModSecurity CRS**: [david-garcia-garcia/traefik-modsecurity](https://github.com/david-garcia-garcia/traefik-modsecurity) - Web Application Firewall with OWASP Core Rule Set  
-> 🚦 **Ratelimit**: [Traefik Rate Limit](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/ratelimit/) - Control request rates and prevent abuse
-
-> [!WARNING]
->
-> **You should not run middlewares as Yaegi plugins in production.**
->
-> Traefik's default plugin system runs plugins via [Yaegi](https://github.com/traefik/yaegi) (a Go interpreter) at runtime. Middlewares run on every request, so they sit on the hot path. Using an interpreter for that workload has concrete drawbacks related to memory management, CPU usage and observability (see [feat: improve pprof experience by adding wrappers to interpreted functions by david-garcia-garcia · Pull Request #1712 · traefik/yaegi](https://github.com/traefik/yaegi/pull/1712))
->
-> For production deployments where middlewares handle substantial traffic, use a Traefik build that **compiles those middlewares into the binary** instead of loading them as Yaegi plugins such as in [david-garcia-garcia/traefik-with-plugins: Traefik container with preloaded plugins in it](https://github.com/david-garcia-garcia/traefik-with-plugins)
->
-> **For more details and discussion, read [Traefik issue #12213](https://github.com/traefik/traefik/issues/12213) in the Traefik issue queue.**
 
 [Traefik ModSecurity Plugin](#-traefik-modsecurity-plugin)
 
@@ -360,3 +360,7 @@ docker-compose -f docker-compose.local.yml up
 # Run tests before committing
 go test -v && ./Test-Integration.ps1
 ```
+
+---
+
+More Traefik plugins: [Traefik plugin catalog](https://david-garcia-garcia.github.io/traefik-plugin-catalog/)
